@@ -1,7 +1,7 @@
 ---
 title: "Director-Driven Development: A New Way of Working with AI Coding Agents"
 date: 2026-10-07T15:59:06+01:00
-modified: 2026-10-13T07:57:05+01:00
+modified: 2026-12-27T01:20:00+01:00
 slug: director-driven-development
 permalink: /2026/10/07/director-driven-development/
 wpId: 871
@@ -113,7 +113,7 @@ It means throwing work away. That is the price of keeping the design yours, and 
 
 ## Three frameworks, one model
 
-All are MIT licensed and run locally. Designed to work with any AI coding assistant that reads AGENTS.md. Built and tested on Claude Code.
+All are MIT licensed and run locally. Designed to work with any AI coding assistant that reads AGENTS.md. Built and tested on Claude Code, with native support for the open source OpenClaw, so that you can [avoid AI vendor lock-in](/2026/12/27/agentic-ai-development-vendor-lock-in/).
 
 -   [**Godot-Director**](https://github.com/Freakling/Godot-Director): games in Godot 4. The check fails if a screen script holds game rules.
 -   [**App-Director**](https://github.com/Freakling/App-Director): small web, mobile and desktop apps, with TypeScript, Flutter and Python stacks.

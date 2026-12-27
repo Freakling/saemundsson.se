@@ -5,6 +5,7 @@ import {
   SITE_TAGLINE,
   SITE_LANG,
   SITE_AUTHOR,
+  CANONICAL_ORIGIN,
   absolute,
   canonical,
   getPages,
@@ -37,6 +38,24 @@ const imageUrl = image ? (/^https?:\/\//.test(image) ? image : absolute(image, A
 const feedUrl = withBase('/feed.xml');
 const pages = (await getPages()).filter((p) => p.data.redirect && p.data.menu);
 const year = new Date().getFullYear();
+// What search engines read about a post: its author, dates and image.
+const author = { '@type': 'Person', name: SITE_AUTHOR, url: CANONICAL_ORIGIN };
+const articleData =
+  type === 'article' && published
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description: desc,
+        mainEntityOfPage: canonicalUrl,
+        datePublished: published.toISOString(),
+        dateModified: (modified ?? published).toISOString(),
+        inLanguage: SITE_LANG,
+        author,
+        publisher: author,
+        ...(imageUrl ? { image: imageUrl } : {}),
+      }).replace(/</g, '\\u003c')
+    : undefined;
 ---
 <!doctype html>
 <html lang={SITE_LANG}>
@@ -80,6 +99,7 @@ const year = new Date().getFullYear();
     <meta name="twitter:description" content={desc} />
     {imageUrl && <meta name="twitter:image" content={imageUrl} />}
     {imageUrl && <meta name="twitter:image:alt" content={imageAlt || title || SITE_TITLE} />}
+    {articleData && <script is:inline type="application/ld+json" set:html={articleData} />}
     <slot name="head" />
   </head>
   <body>

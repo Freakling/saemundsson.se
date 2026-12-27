@@ -1,7 +1,7 @@
 ---
 title: Where Director-Driven Development sits among AI coding workflows
 date: 2026-10-21T08:00:51+01:00
-modified: 2026-11-05T13:00:00+01:00
+modified: 2026-12-27T01:20:00+01:00
 slug: ddd-among-ai-coding-workflows
 permalink: /2026/10/21/ddd-among-ai-coding-workflows/
 wpId: 966
@@ -36,7 +36,7 @@ Three layers do three different jobs.
 -   **The coding agent** supplies the means: hooks, subagents, plan modes, checkpoints, worktrees, sandboxes, IDE integration and MCP servers. That is Claude Code, Cursor, Copilot, Codex, Gemini CLI, Aider, Cline or OpenHands at your side, or Devin, Jules and the cloud agents working on their own.
 -   **The workflow** decides how the work is done: who decides, how big a task is, what “done” means, what gets written down, and what happens when something fails.
 
-DDD sits in that third layer, beside whole workflows such as Superpowers, GSD, Compound Engineering, OpenSpec, BMAD, spec-kit and Kiro’s specs, and skill collections such as Matt Pocock’s and gstack. There is good work in all of them, and I learned from reading them. DDD doesn’t compete with the layers below it; it uses them. A sandbox, a spending limit or an IDE plugin is something your tool gives you, and you keep it. The hooks that enforce DDD’s rules run in your coding agent. The frameworks are built and tested on Claude Code and designed to work with any assistant that reads AGENTS.md; other assistants are untested.
+DDD sits in that third layer, beside whole workflows such as Superpowers, GSD, Compound Engineering, OpenSpec, BMAD, spec-kit and Kiro’s specs, and skill collections such as Matt Pocock’s and gstack. There is good work in all of them, and I learned from reading them. DDD doesn’t compete with the layers below it; it uses them. A sandbox, a spending limit or an IDE plugin is something your tool gives you, and you keep it. The hooks that enforce DDD’s rules run in your coding agent. The frameworks are built and tested on Claude Code, have native support for the open source OpenClaw ([why that matters](/2026/12/27/agentic-ai-development-vendor-lock-in/)), and are designed to work with any assistant that reads AGENTS.md; other assistants are untested.
 
 What the workflow produces lands in your repository, in git: tasks, decisions, research notes and one commit per task. That part is yours, and it stays when the tools change.
 

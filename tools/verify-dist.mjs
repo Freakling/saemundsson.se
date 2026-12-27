@@ -4,7 +4,7 @@
 // - /cv/ redirects to the CV, as it did on WordPress;
 // - the feeds, sitemap, robots.txt, 404 page and every category and tag archive exist;
 // - no HTML links to saemundsson.se/wp-content or saemundsson.se/20.. remain,
-//   except the canonical, Open Graph and Twitter tags;
+//   except the canonical, Open Graph and Twitter tags and the article data;
 // - every internal link and image the HTML references exists in dist/, under the base.
 //
 // Usage: node tools/verify-dist.mjs [--base /saemundsson.se/]
@@ -86,7 +86,7 @@ async function main() {
 
   // 3. HTML: absolute links to the old site, and internal links and images that don't exist.
   const htmlFiles = (await walk(DIST)).filter((f) => f.endsWith('.html') && !f.endsWith(join('feed', 'index.html')));
-  const allowedAbsolute = /<link rel="canonical"[^>]*>|<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>/g;
+  const allowedAbsolute = /<link rel="canonical"[^>]*>|<meta (?:property="og:[^"]*"|name="twitter:[^"]*")[^>]*>|<script type="application\/ld\+json">.*?<\/script>/g;
   let refs = 0;
   const missing = new Set();
   for (const file of htmlFiles) {

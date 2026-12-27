@@ -1,7 +1,7 @@
 ---
 title: What sovereignty actually means in the public cloud
 date: 2026-03-18T17:19:00+01:00
-modified: 2026-10-07T17:30:35+01:00
+modified: 2026-12-27T01:20:00+01:00
 slug: what-sovereignty-actually-means-in-the-public-cloud
 permalink: /2026/03/18/what-sovereignty-actually-means-in-the-public-cloud/
 wpId: 889
@@ -130,5 +130,7 @@ The purpose here is to establish a shared understanding:
 -   It is a business concern first, and a technical concern second
 
 In the next part, the focus will go into details on the technical controls that make sovereignty real in a public clouds
+
+The same three questions apply to the AI that writes your code: [AI vendor lock-in: don’t build the factory around the hammer](/2026/12/27/agentic-ai-development-vendor-lock-in/).
 
 _Originally published on [LinkedIn](https://www.linkedin.com/pulse/what-sovereignty-actually-means-public-cloud-vikingur-saemundsson-8afcf/) on March 18, 2026._
