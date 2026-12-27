@@ -101,12 +101,12 @@ I've heard it, you've probably heard it too, and it's true. Out of the box, Open
 
 I have seen it myself. When I set up my own project, OpenClaw's standard agent twice committed changes to the code base without asking me first.
 
-The reason is simple. OpenClaw is made to be a personal assistant that helps with anything. Claude Code is made for one job. So we stopped asking the assistant to behave like a developer, and took it apart instead.
+The reason is simple. OpenClaw is made to be a personal assistant that helps with anything. Claude Code is made for one job. So instead of being asked to behave like a developer, the assistant got taken apart.
 
-- **We stripped out what makes it an assistant.** For these agents, its own personality, its own instructions and its own memory are switched off. The project's rules, plans and decisions take their place.
-- **We split it up.** One agent became four with different jobs. The one that builds sees one task at a time, so there is nothing else to be eager about. The one that reviews has no tool for changing files.
-- **We put a guard in front of it.** Every command and every file change is checked before it happens. Some are refused. Pushing to the main branch or publishing a release waits until a person says yes.
-- **We made it prove its work.** Code has to pass the project's check before it is saved. A new model has to pass a test of its own before it may change any files, unless you decide otherwise.
+- **What makes it an assistant got stripped out.** For these agents, its own personality, its own instructions and its own memory are switched off. The project's rules, plans and decisions take their place.
+- **It got split up.** One agent became four with different jobs. The one that builds sees one task at a time, so there is nothing else to be eager about. The one that reviews has no tool for changing files.
+- **It got a guard in front of it.** Every command and every file change is checked before it happens. Some are refused. Pushing to the main branch or publishing a release waits until a person says yes.
+- **It must prove its work.** Code has to pass the project's check before it is saved. A new model has to pass a test of its own before it may change any files, unless you decide otherwise.
 
 What is left is the same controlled way of working that Director-Driven Development gives you in Claude Code: the same rules, the same task list, the same approvals and the same check. The model decides how fast and how clever it is. It no longer decides how the work is done.
 
